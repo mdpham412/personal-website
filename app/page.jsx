@@ -27,7 +27,7 @@ export default function HomePage() {
               <strong>blog</strong>
             </em>
           </span>
-          <span className="category-summary">Notes and posts</span>
+          <span className="category-summary">notes and posts</span>
         </Link>
       </nav>
     </div>

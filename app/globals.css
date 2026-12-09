@@ -7,6 +7,7 @@
   --code-bg: #dcdcdc;
   --link-color: #035fc7;
   --link-hover-color: #004a99;
+  --grid-color: #dcdcdc;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,6 +20,7 @@
     --code-bg: #2c2c2c;
     --link-color: #79b8ff;
     --link-hover-color: #a8d1ff;
+    --grid-color: #282828;
   }
 }
 
@@ -31,6 +33,7 @@
   --code-bg: #2c2c2c;
   --link-color: #79b8ff;
   --link-hover-color: #a8d1ff;
+  --grid-color: #282828;
 }
 
 *,
@@ -48,6 +51,19 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  background-image:
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px, transparent 49px, var(--grid-color) 49px),
+    linear-gradient(180deg, var(--grid-color) 1px, transparent 1px, transparent 49px, var(--grid-color) 49px);
+  background-size: 50px 50px;
+  background-repeat: repeat;
+  background-position: 0 0;
+  animation: bg-scrolling 0.92s infinite linear;
+}
+
+@keyframes bg-scrolling {
+  100% {
+    background-position: 50px 50px;
+  }
 }
 
 .page {

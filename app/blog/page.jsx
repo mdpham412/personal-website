@@ -3,7 +3,7 @@ import { getPosts } from '../../lib/content.mjs';
 
 export const metadata = {
   title: 'blog',
-  description: 'Notes and posts',
+  description: 'notes and posts',
 };
 
 export default function BlogIndexPage() {
@@ -16,7 +16,7 @@ export default function BlogIndexPage() {
       </Link>
       <header className="category-header">
         <h1>blog</h1>
-        <p className="category-lead">Notes and posts</p>
+        <p className="category-lead">notes and posts</p>
       </header>
       {posts.length === 0 ? (
         <p className="category-lead">No posts yet.</p>

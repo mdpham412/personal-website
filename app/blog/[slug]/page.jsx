@@ -3,8 +3,11 @@ import { notFound } from 'next/navigation';
 import MarkdownContent from '../../MarkdownContent';
 import { getPost, getPosts } from '../../../lib/content.mjs';
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return getPosts().map((post) => ({ slug: post.slug }));
+  const posts = getPosts();
+  return posts.length > 0 ? posts.map((post) => ({ slug: post.slug })) : [{ slug: '_' }];
 }
 
 export async function generateMetadata({ params }) {

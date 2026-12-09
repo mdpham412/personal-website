@@ -1,0 +1,40 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import MarkdownContent from '../../MarkdownContent';
+import { getPost, getPosts } from '../../../lib/content.mjs';
+
+export function generateStaticParams() {
+  return getPosts().map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) return {};
+  return {
+    title: post.title,
+    description: post.summary || undefined,
+  };
+}
+
+export default async function BlogPostPage({ params }) {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) notFound();
+
+  return (
+    <div className="category-page">
+      <Link href="/blog" className="back-link">
+        &larr; back to blog
+      </Link>
+      <header className="category-header">
+        <h1>{post.title}</h1>
+        {post.date && <time className="post-date">{post.date}</time>}
+        {post.summary && <p className="category-lead">{post.summary}</p>}
+      </header>
+      <article>
+        <MarkdownContent source={post.body} />
+      </article>
+    </div>
+  );
+}

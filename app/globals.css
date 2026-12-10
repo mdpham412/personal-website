@@ -186,6 +186,10 @@ a:hover {
 }
 
 @media (max-width: 600px) {
+  .page {
+    padding: 1rem 1.25rem 3rem;
+  }
+
   .menu-toggle {
     display: inline-flex;
   }

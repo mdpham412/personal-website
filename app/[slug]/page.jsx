@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import MarkdownContent from '../MarkdownContent';
 import { getCategories, getCategory } from '../../lib/content.mjs';
@@ -24,12 +23,8 @@ export default async function CategoryPage({ params }) {
 
   return (
     <div className="category-page">
-      <Link href="/" className="back-link">
-        &larr; back
-      </Link>
       <header className="category-header">
         <h1>{category.title}</h1>
-        {category.summary && <p className="category-lead">{category.summary}</p>}
       </header>
       <article>
         <MarkdownContent source={category.body} />

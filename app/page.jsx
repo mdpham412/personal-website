@@ -1,35 +1,36 @@
 import Link from 'next/link';
 import MarkdownContent from './MarkdownContent';
-import { getAbout, getCategories } from '../lib/content.mjs';
+import { getAbout, getPosts } from '../lib/content.mjs';
 
 export default function HomePage() {
   const about = getAbout();
-  const categories = getCategories();
+  const recentPosts = getPosts().slice(0, 5);
 
   return (
-    <div className="home">
-      <h1>{about.title}</h1>
-      <MarkdownContent source={about.body} className="markdown home-intro" />
-      <nav aria-label="Subcategories" className="categories">
-        {categories.map((cat) => (
-          <Link key={cat.slug} href={`/${cat.slug}`} className="category-link">
-            <span className="category-title">
-              <em>
-                <strong>{cat.title}</strong>
-              </em>
-            </span>
-            {cat.summary && <span className="category-summary">{cat.summary}</span>}
-          </Link>
-        ))}
-        <Link href="/blog" className="category-link">
-          <span className="category-title">
-            <em>
-              <strong>blog</strong>
-            </em>
-          </span>
-          <span className="category-summary">notes and posts</span>
-        </Link>
-      </nav>
+    <div className="category-page">
+      <article>
+        <MarkdownContent source={about.body} birthdate={about.birthdate} name={about.name} />
+      </article>
+      <section className="recent-posts">
+        <h2>recent posts</h2>
+        {recentPosts.length === 0 ? (
+          <p className="category-lead">No posts yet.</p>
+        ) : (
+          <ul className="post-list">
+            {recentPosts.map((post) => (
+              <li key={post.slug} className="post-item">
+                <div className="post-row">
+                  <Link href={`/blog/${post.slug}`} className="post-title">
+                    {post.title}
+                  </Link>
+                  {post.date && <time className="post-date">{post.date}</time>}
+                </div>
+                {post.summary && <p className="post-summary">{post.summary}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }

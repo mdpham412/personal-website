@@ -1,5 +1,7 @@
 import localFont from 'next/font/local';
+import Navbar from './Navbar';
 import ThemeToggle from './ThemeToggle';
+import { getAbout, getCategories } from '../lib/content.mjs';
 import './globals.css';
 
 const overusedGrotesk = localFont({
@@ -25,6 +27,9 @@ const themeInitScript = `(() => {
 })();`;
 
 export default function RootLayout({ children }) {
+  const about = getAbout();
+  const categories = getCategories();
+
   return (
     <html lang="en" className={overusedGrotesk.className} suppressHydrationWarning>
       <head>
@@ -32,7 +37,13 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <ThemeToggle />
-        <main className="page">{children}</main>
+        <main className="page">
+          <Navbar
+            title={about.title}
+            categories={categories.map(({ slug, title }) => ({ slug, title }))}
+          />
+          {children}
+        </main>
       </body>
     </html>
   );

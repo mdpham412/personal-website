@@ -1,23 +1,50 @@
+import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import Age from './Age';
+import PronounceName from './PronounceName';
 
-const components = {
-  a({ href, children, ...props }) {
-    const isExternal = /^https?:\/\//i.test(href || '');
-    return (
-      <a
-        href={href}
-        {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        {...props}
-      >
-        {children}
-      </a>
-    );
-  },
-};
+const TOKEN_RE = /(\{\{age\}\}|\{\{name\}\})/g;
 
-export default function MarkdownContent({ source, className = 'markdown' }) {
+function injectTokens(children, { birthdate, name }) {
+  if (!birthdate && !name) return children;
+  return React.Children.map(children, (child) => {
+    if (typeof child !== 'string' || !TOKEN_RE.test(child)) return child;
+    TOKEN_RE.lastIndex = 0;
+    return child.split(TOKEN_RE).map((part, i) => {
+      if (part === '{{age}}' && birthdate) return <Age key={i} birthdate={birthdate} />;
+      if (part === '{{name}}' && name) {
+        return <PronounceName key={i} name={name} src="/audio/dung.mp3" />;
+      }
+      return part;
+    });
+  });
+}
+
+export default function MarkdownContent({ source, birthdate, name, className = 'markdown' }) {
   if (!source) return null;
+
+  const components = {
+    a({ href, children, ...props }) {
+      const isExternal = /^https?:\/\//i.test(href || '');
+      return (
+        <a
+          href={href}
+          {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          {...props}
+        >
+          {children}
+        </a>
+      );
+    },
+    p({ children, ...props }) {
+      return <p {...props}>{injectTokens(children, { birthdate, name })}</p>;
+    },
+    li({ children, ...props }) {
+      return <li {...props}>{injectTokens(children, { birthdate, name })}</li>;
+    },
+  };
+
   return (
     <div className={className}>
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>

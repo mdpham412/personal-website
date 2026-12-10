@@ -33,7 +33,6 @@ export default async function BlogPostPage({ params }) {
       <header className="category-header">
         <h1>{post.title}</h1>
         {post.date && <time className="post-date">{post.date}</time>}
-        {post.summary && <p className="category-lead">{post.summary}</p>}
       </header>
       <article>
         <MarkdownContent source={post.body} />

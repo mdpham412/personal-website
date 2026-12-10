@@ -11,12 +11,8 @@ export default function BlogIndexPage() {
 
   return (
     <div className="category-page">
-      <Link href="/" className="back-link">
-        &larr; back
-      </Link>
       <header className="category-header">
         <h1>blog</h1>
-        <p className="category-lead">notes and posts</p>
       </header>
       {posts.length === 0 ? (
         <p className="category-lead">No posts yet.</p>

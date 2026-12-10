@@ -47,10 +47,8 @@ export default function ThemeToggle() {
     return () => sys.removeEventListener('change', onChange);
   }, []);
 
-  if (!theme) return null;
-
   const isDark = theme === 'dark';
-  const label = `Switch to ${isDark ? 'light' : 'dark'} theme`;
+  const label = theme ? `Switch to ${isDark ? 'light' : 'dark'} theme` : 'Switch theme';
 
   function toggle() {
     const next = isDark ? 'light' : 'dark';

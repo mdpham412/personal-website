@@ -1,6 +1,5 @@
 import localFont from 'next/font/local';
 import Navbar from './Navbar';
-import ThemeToggle from './ThemeToggle';
 import { getAbout, getCategories } from '../lib/content.mjs';
 import './globals.css';
 
@@ -36,7 +35,6 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
-        <ThemeToggle />
         <main className="page">
           <Navbar
             title={about.title}

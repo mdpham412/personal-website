@@ -4,6 +4,6 @@ name: Dũng
 birthdate: 2010-11-23
 ---
 
-hi, i'm {{name}}, though i mostly go by ziyn online. i'm {{age}}.
+hi, i'm {{name}}, though i mostly go by ziyn online.
 
 most of my free time goes into competitive programming, robotics, and messing around with side projects.

@@ -23,9 +23,6 @@ export default async function CategoryPage({ params }) {
 
   return (
     <div className="category-page">
-      <header className="category-header">
-        <h1>{category.title}</h1>
-      </header>
       <article>
         <MarkdownContent source={category.body} />
       </article>

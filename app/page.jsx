@@ -8,14 +8,12 @@ export default function HomePage() {
 
   return (
     <div className="category-page">
-      <article>
+      <article className="home-bio">
         <MarkdownContent source={about.body} birthdate={about.birthdate} name={about.name} />
       </article>
-      <section className="recent-posts">
-        <h2>recent posts</h2>
-        {recentPosts.length === 0 ? (
-          <p className="category-lead">No posts yet.</p>
-        ) : (
+      {recentPosts.length > 0 && (
+        <section className="recent-posts">
+          <h2>recent posts</h2>
           <ul className="post-list">
             {recentPosts.map((post) => (
               <li key={post.slug} className="post-item">
@@ -29,8 +27,8 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-        )}
-      </section>
+        </section>
+      )}
     </div>
   );
 }

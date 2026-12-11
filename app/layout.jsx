@@ -15,6 +15,9 @@ export const metadata = {
     template: '(ﾉ◕ヮ◕)ﾉ - %s',
   },
   description: 'Personal website',
+  icons: {
+    icon: '/favicon.svg',
+  },
 };
 
 const themeInitScript = `(() => {

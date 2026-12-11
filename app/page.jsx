@@ -4,7 +4,7 @@ import { getAbout, getPosts } from '../lib/content.mjs';
 
 export default function HomePage() {
   const about = getAbout();
-  const recentPosts = getPosts().slice(0, 5);
+  const recentPosts = getPosts().slice(0, 2);
 
   return (
     <div className="category-page">

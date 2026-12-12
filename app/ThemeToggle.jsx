@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { faMoon } from '@fortawesome/free-solid-svg-icons/faMoon';
 import { faSun } from '@fortawesome/free-solid-svg-icons/faSun';
 
@@ -23,20 +23,20 @@ function FaIcon({ def, className }) {
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState(null);
+  const hasPreference = useRef(false);
 
   useEffect(() => {
     const sys = window.matchMedia('(prefers-color-scheme: dark)');
-    let hasPreference = false;
 
     try {
       const saved = localStorage.getItem('theme');
-      hasPreference = saved === 'light' || saved === 'dark';
+      hasPreference.current = saved === 'light' || saved === 'dark';
     } catch {}
 
     setTheme(document.documentElement.dataset.theme || (sys.matches ? 'dark' : 'light'));
 
     const onChange = (event) => {
-      if (!hasPreference) {
+      if (!hasPreference.current) {
         const next = event.matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = next;
         setTheme(next);
@@ -52,6 +52,7 @@ export default function ThemeToggle() {
 
   function toggle() {
     const next = isDark ? 'light' : 'dark';
+    hasPreference.current = true;
     document.documentElement.dataset.theme = next;
     setTheme(next);
     try {

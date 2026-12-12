@@ -33,11 +33,20 @@ export default function Navbar({ title, categories }) {
     setOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
   return (
     <header className="site-header">
       <Link
         href="/"
-        className={`site-title${isHome ? ' is-active' : ''}`}
+        className="site-title"
         aria-current={isHome ? 'page' : undefined}
       >
         {title}

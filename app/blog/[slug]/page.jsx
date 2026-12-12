@@ -32,7 +32,11 @@ export default async function BlogPostPage({ params }) {
       </Link>
       <header className="category-header">
         <h1>{post.title}</h1>
-        {post.date && <time className="post-date">{post.date}</time>}
+        {post.date && (
+          <time dateTime={post.date} className="post-date">
+            {post.date}
+          </time>
+        )}
       </header>
       <article>
         <MarkdownContent source={post.body} />

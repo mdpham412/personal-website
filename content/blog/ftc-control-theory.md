@@ -23,8 +23,9 @@ double output = sign * staticFriction + pid(error);
 
 ### kV-kA feedforward
 
-![kV-kA feedforward formula: f(t) = Kv * Velocity + Ka * Acceleration](/images/ftc/kv-ka-feedforward.png)
-*Source: [CTRL ALT FTC](https://www.ctrlaltftc.com/)*
+$$
+f(t) = K_v \cdot \text{Velocity} + K_a \cdot \text{Acceleration}
+$$
 
 This model predicts how much power a mechanism needs based on two terms:
 
@@ -51,8 +52,9 @@ It works in a few specific cases (like a flywheel), but for position control it 
 
 ### PID (Proportional-Integral-Derivative)
 
-![PID controller equation combining proportional, integral, and derivative terms](/images/ftc/pid-formula.png)
-*Source: [CTRL ALT FTC](https://www.ctrlaltftc.com/)*
+$$
+f(t) = K_p e(t) + K_i \int_{0}^{t} e(t)\,\mathrm{d}t + K_d \frac{\mathrm{d}e(t)}{\mathrm{d}t}
+$$
 
 PID calculates motor output from three terms based on the current error:
 

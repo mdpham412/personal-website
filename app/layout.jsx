@@ -1,6 +1,7 @@
 import localFont from 'next/font/local';
 import Navbar from './Navbar';
 import { getAbout, getCategories } from '../lib/content.mjs';
+import 'katex/dist/katex.min.css';
 import './globals.css';
 
 const overusedGrotesk = localFont({

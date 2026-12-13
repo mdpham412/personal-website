@@ -28,7 +28,7 @@ export default function MarkdownContent({ source, birthdate, name, className = '
   if (!source) return null;
 
   const components = {
-    a({ href, children, ...props }) {
+    a({ node: _node, href, children, ...props }) {
       const isExternal = /^https?:\/\//i.test(href || '');
       return (
         <a
@@ -40,10 +40,10 @@ export default function MarkdownContent({ source, birthdate, name, className = '
         </a>
       );
     },
-    p({ children, ...props }) {
+    p({ node: _node, children, ...props }) {
       return <p {...props}>{injectTokens(children, { birthdate, name })}</p>;
     },
-    li({ children, ...props }) {
+    li({ node: _node, children, ...props }) {
       return <li {...props}>{injectTokens(children, { birthdate, name })}</li>;
     },
   };

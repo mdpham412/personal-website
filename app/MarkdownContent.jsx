@@ -17,7 +17,7 @@ function injectTokens(children, { birthdate, name }) {
     return child.split(TOKEN_RE).map((part, i) => {
       if (part === '{{age}}' && birthdate) return <Age key={i} birthdate={birthdate} />;
       if (part === '{{name}}' && name) {
-        return <PronounceName key={i} name={name} src="/audio/dung.mp3" />;
+        return <PronounceName key={i} name={name} src="/audio/name.mp3" />;
       }
       return part;
     });

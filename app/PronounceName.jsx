@@ -1,9 +1,21 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 export default function PronounceName({ name, src }) {
   const audioRef = useRef(null);
+
+  useEffect(() => {
+    const audio = new Audio(src);
+    audio.preload = 'auto';
+    audio.load();
+    audioRef.current = audio;
+
+    return () => {
+      audio.pause();
+      audioRef.current = null;
+    };
+  }, [src]);
 
   function play() {
     if (!audioRef.current) {

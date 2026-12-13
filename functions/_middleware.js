@@ -11,10 +11,11 @@ export async function onRequest(context) {
   const nonce = btoa(String.fromCharCode(...bytes));
 
   const csp = [
-    "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
-    "style-src 'self' 'unsafe-inline'",
-    "font-src 'self' data:",
+    "default-src 'none'",
+    `script-src 'self' 'nonce-${nonce}'`,
+    "style-src 'self'",
+    "font-src 'self'",
+    "media-src 'self'",
     "connect-src 'self'",
     "img-src 'self' https: data: blob:",
     "object-src 'none'",
@@ -27,7 +28,7 @@ export async function onRequest(context) {
   const headers = new Headers(response.headers);
   headers.set('Content-Security-Policy', csp);
 
-  const rewritten = new HTMLRewriter()
+  return new HTMLRewriter()
     .on('script', {
       element(el) {
         el.setAttribute('nonce', nonce);
@@ -40,6 +41,4 @@ export async function onRequest(context) {
         headers,
       })
     );
-
-  return rewritten;
 }

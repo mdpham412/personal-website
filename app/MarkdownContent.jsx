@@ -52,7 +52,7 @@ export default function MarkdownContent({ source, birthdate, name, className = '
     <div className={className}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[rehypeHighlight, rehypeKatex]}
+        rehypePlugins={[rehypeHighlight, [rehypeKatex, { output: 'mathml' }]]}
         components={components}
       >
         {source}

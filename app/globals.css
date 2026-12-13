@@ -467,10 +467,12 @@ a:focus-visible {
   padding: 0.5rem;
 }
 
-.katex-display {
+.markdown math[display="block"] {
+  display: block;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.25rem 0;
+  padding: 0.5rem 0;
+  font-size: 1.15em;
 }
 
 .post-list {

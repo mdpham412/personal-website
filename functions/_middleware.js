@@ -1,9 +1,26 @@
 export async function onRequest(context) {
   const response = await context.next();
-  const contentType = response.headers.get('content-type') || '';
+  const headers = new Headers(response.headers);
 
+  const pathname = new URL(context.request.url).pathname;
+  headers.set(
+    'Cross-Origin-Resource-Policy',
+    pathname === '/og.png' ? 'cross-origin' : 'same-origin'
+  );
+  headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+  headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+  headers.set(
+    'Permissions-Policy',
+    'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()'
+  );
+
+  const contentType = headers.get('content-type') || '';
   if (!contentType.includes('text/html')) {
-    return response;
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
   }
 
   const bytes = new Uint8Array(16);
@@ -25,7 +42,6 @@ export async function onRequest(context) {
     'upgrade-insecure-requests',
   ].join('; ');
 
-  const headers = new Headers(response.headers);
   headers.set('Content-Security-Policy', csp);
 
   return new HTMLRewriter()

@@ -13,7 +13,7 @@ const overusedGrotesk = localFont({
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${creator.name} | computer science & robotics`,
+    default: `homepage | ${creator.name}`,
     template: `%s | ${creator.name}`,
   },
   description: siteDescription,

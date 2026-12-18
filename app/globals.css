@@ -548,6 +548,12 @@ a:focus-visible {
   }
 }
 
+.pronounce-name,
+.online-name {
+  text-decoration: underline dotted var(--muted-color);
+  text-underline-offset: 3px;
+}
+
 .pronounce-name {
   display: inline;
   position: relative;
@@ -557,8 +563,6 @@ a:focus-visible {
   color: inherit;
   font: inherit;
   cursor: pointer;
-  text-decoration: underline dotted var(--muted-color);
-  text-underline-offset: 3px;
 }
 
 .pronounce-name:hover {

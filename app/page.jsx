@@ -27,7 +27,12 @@ export default function HomePage() {
       }} />
       <h1 className="sr-only">about me</h1>
       <article>
-        <MarkdownContent source={about.body} birthdate={about.birthdate} name={about.name} />
+        <MarkdownContent
+          source={about.body}
+          birthdate={about.birthdate}
+          name={about.name}
+          onlineName={about.onlineName}
+        />
       </article>
       {recentPosts.length > 0 && (
         <section className="recent-posts">

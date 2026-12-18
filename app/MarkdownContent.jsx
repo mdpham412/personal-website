@@ -7,12 +7,12 @@ import rehypeKatex from 'rehype-katex';
 import Age from './Age';
 import PronounceName from './PronounceName';
 
-const TOKEN_RE = /(\{\{age\}\}|\{\{name\}\})/g;
+const TOKEN_RE = /(\{\{age\}\}|\{\{name\}\}|\{\{online_name\}\})/g;
 // Markdown images may use the optional title for size metadata: "size=800x600".
 const IMAGE_SIZE_RE = /^size=([1-9]\d*)x([1-9]\d*)$/;
 
-function injectTokens(children, { birthdate, name }) {
-  if (!birthdate && !name) return children;
+function injectTokens(children, { birthdate, name, onlineName }) {
+  if (!birthdate && !name && !onlineName) return children;
   return React.Children.map(children, (child) => {
     if (typeof child !== 'string' || !TOKEN_RE.test(child)) return child;
     TOKEN_RE.lastIndex = 0;
@@ -21,12 +21,21 @@ function injectTokens(children, { birthdate, name }) {
       if (part === '{{name}}' && name) {
         return <PronounceName key={i} name={name} src="/audio/name.mp3" />;
       }
+      if (part === '{{online_name}}' && onlineName) {
+        return <span key={i} className="online-name">{onlineName}</span>;
+      }
       return part;
     });
   });
 }
 
-export default function MarkdownContent({ source, birthdate, name, className = 'markdown' }) {
+export default function MarkdownContent({
+  source,
+  birthdate,
+  name,
+  onlineName,
+  className = 'markdown',
+}) {
   if (!source) return null;
 
   const components = {
@@ -52,10 +61,10 @@ export default function MarkdownContent({ source, birthdate, name, className = '
       );
     },
     p({ node: _node, children, ...props }) {
-      return <p {...props}>{injectTokens(children, { birthdate, name })}</p>;
+      return <p {...props}>{injectTokens(children, { birthdate, name, onlineName })}</p>;
     },
     li({ node: _node, children, ...props }) {
-      return <li {...props}>{injectTokens(children, { birthdate, name })}</li>;
+      return <li {...props}>{injectTokens(children, { birthdate, name, onlineName })}</li>;
     },
   };
 

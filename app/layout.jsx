@@ -23,7 +23,9 @@ export const metadata = {
     icon: '/favicon.svg',
   },
   openGraph: {
-    url: './',
+    title: '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧',
+    description: siteDescription,
+    url: 'https://mdpham.net',
     siteName: 'mdpham.net',
     type: 'website',
     images: [

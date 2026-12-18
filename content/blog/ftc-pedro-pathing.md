@@ -1,7 +1,7 @@
 ---
 title: "FTC Autonomous & TeleOp with Pedro Pathing"
 date: 2026-11-17
-summary: Pedro Pathing for autonomous actions and teleop control.
+summary: How to utilise Pedro Pathing and Ivy for autonomous actions and teleop control.
 ---
 
 Quick reference for setting up and using [Pedro Pathing](https://pedropathing.com/docs/pathing) for FTC autonomous path following and TeleOp driving.

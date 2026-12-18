@@ -1,7 +1,7 @@
 ---
 title: "FTC Electrical & Wiring Reference"
 date: 2026-11-18
-summary: Some useful skills, common connectors and wiring tips.
+summary: Some useful skills, identification and usage of common connectors and wiring tips.
 ---
 
 ## Good starter videos & docs

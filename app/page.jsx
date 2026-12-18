@@ -2,6 +2,10 @@ import Link from 'next/link';
 import MarkdownContent from './MarkdownContent';
 import { getAbout, getPosts } from '../lib/content.mjs';
 
+export const metadata = {
+  alternates: { canonical: '/' },
+};
+
 export default function HomePage() {
   const about = getAbout();
   const recentPosts = getPosts().slice(0, 2);

@@ -1,6 +1,6 @@
 ---
 title: skills
-summary: languages and tools
+summary: the languages and tools that I know
 order: 3
 ---
 

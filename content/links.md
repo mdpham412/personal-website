@@ -1,6 +1,6 @@
 ---
 title: links
-summary: public profiles
+summary: where to find me on various platforms
 order: 1
 ---
 

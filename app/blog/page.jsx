@@ -3,7 +3,8 @@ import { getPosts } from '../../lib/content.mjs';
 
 export const metadata = {
   title: 'blog',
-  description: 'notes and posts',
+  description: 'collection of old personal notes and new blog posts',
+  alternates: { canonical: '/blog' },
 };
 
 export default function BlogIndexPage() {

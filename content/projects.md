@@ -1,6 +1,6 @@
 ---
 title: projects
-summary: past work
+summary: past personal projects and public open-source contributions
 order: 2
 ---
 

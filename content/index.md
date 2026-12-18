@@ -1,6 +1,7 @@
 ---
 title: (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
 name: Dũng
+summary: general introduction
 birthdate: 2010-11-23
 ---
 

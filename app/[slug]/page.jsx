@@ -13,6 +13,7 @@ export async function generateMetadata({ params }) {
   return {
     title: category.title,
     description: category.summary || undefined,
+    alternates: { canonical: `/${category.slug}` },
   };
 }
 

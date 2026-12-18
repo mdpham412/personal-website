@@ -1,6 +1,6 @@
 import localFont from 'next/font/local';
 import Navbar from './Navbar';
-import { getAbout, getCategories } from '../lib/content.mjs';
+import { getAbout, getCategories, siteUrl } from '../lib/content.mjs';
 import './globals.css';
 
 const overusedGrotesk = localFont({
@@ -13,7 +13,7 @@ const siteDescription =
   'Personal website of Dũng (ziyn), features an about me and a blog.';
 
 export const metadata = {
-  metadataBase: new URL('https://mdpham.net'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧',
     template: '(ﾉ◕ヮ◕)ﾉ - %s',
@@ -23,9 +23,7 @@ export const metadata = {
     icon: '/favicon.svg',
   },
   openGraph: {
-    title: '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧',
-    description: siteDescription,
-    url: 'https://mdpham.net',
+    url: './',
     siteName: 'mdpham.net',
     type: 'website',
     images: [

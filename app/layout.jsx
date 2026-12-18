@@ -1,6 +1,7 @@
 import localFont from 'next/font/local';
 import Navbar from './Navbar';
 import { getAbout, getCategories, siteUrl } from '../lib/content.mjs';
+import { creator, siteDescription, socialImage } from '../lib/seo.mjs';
 import './globals.css';
 
 const overusedGrotesk = localFont({
@@ -9,39 +10,24 @@ const overusedGrotesk = localFont({
   display: 'swap',
 });
 
-const siteDescription =
-  'Personal website of Dũng (ziyn), features an about me and a blog.';
-
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧',
-    template: '(ﾉ◕ヮ◕)ﾉ - %s',
+    default: `${creator.name} | computer science & robotics`,
+    template: `%s | ${creator.name}`,
   },
   description: siteDescription,
   icons: {
     icon: '/favicon.svg',
   },
   openGraph: {
-    title: '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧',
-    description: siteDescription,
-    url: 'https://mdpham.net',
-    siteName: 'mdpham.net',
+    url: './',
+    siteName: creator.name,
     type: 'website',
-    images: [
-      {
-        url: '/og.png',
-        width: 1200,
-        height: 630,
-        alt: '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ — mdpham.net',
-      },
-    ],
+    images: [socialImage],
   },
   twitter: {
     card: 'summary_large_image',
-    title: '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧',
-    description: siteDescription,
-    images: ['/og.png'],
   },
 };
 

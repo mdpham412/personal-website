@@ -2,6 +2,9 @@ import Link from 'next/link';
 
 export const metadata = {
   title: '404',
+  description: 'page not found.',
+  openGraph: null,
+  twitter: null,
 };
 
 export default function NotFound() {

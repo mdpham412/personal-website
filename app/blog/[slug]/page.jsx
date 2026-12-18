@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import JsonLd from '../../JsonLd';
 import MarkdownContent from '../../MarkdownContent';
 import { getPost, getPosts } from '../../../lib/content.mjs';
+import { creator, homepageUrl, socialImage } from '../../../lib/seo.mjs';
 
 export const dynamicParams = false;
 
@@ -14,10 +16,20 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
+  const pathname = `/blog/${post.slug}`;
   return {
     title: post.title,
     description: post.summary || undefined,
-    alternates: { canonical: `/blog/${post.slug}` },
+    authors: [{ name: creator.name, url: creator.url }],
+    alternates: { canonical: pathname },
+    openGraph: {
+      type: 'article',
+      url: pathname,
+      siteName: creator.name,
+      images: [socialImage],
+      authors: [creator.url],
+      publishedTime: post.date || undefined,
+    },
   };
 }
 
@@ -28,16 +40,23 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <div className="category-page">
+      <JsonLd data={{
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.summary || undefined,
+        url: new URL(`/blog/${post.slug}`, homepageUrl).href,
+        datePublished: post.date || undefined,
+        author: creator,
+      }} />
       <Link href="/blog" className="back-link">
         &larr; back to blog
       </Link>
       <header className="category-header">
         <h1>{post.title}</h1>
-        {post.date && (
-          <time dateTime={post.date} className="post-date">
-            {post.date}
-          </time>
-        )}
+        <p className="post-date">
+          by <Link href="/">{creator.name}</Link>
+          {post.date && <> · <time dateTime={post.date}>{post.date}</time></>}
+        </p>
       </header>
       <article>
         <MarkdownContent source={post.body} />

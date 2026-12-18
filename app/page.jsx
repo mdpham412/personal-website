@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import JsonLd from './JsonLd';
 import MarkdownContent from './MarkdownContent';
 import { getAbout, getPosts } from '../lib/content.mjs';
+import { creator, homepageUrl, siteDescription } from '../lib/seo.mjs';
 
 export const metadata = {
   alternates: { canonical: '/' },
@@ -12,6 +14,17 @@ export default function HomePage() {
 
   return (
     <div className="category-page">
+      <JsonLd data={{
+        '@graph': [
+          { '@type': 'WebSite', name: creator.name, url: homepageUrl, alternateName: 'mdpham.net' },
+          {
+            '@type': 'ProfilePage',
+            url: homepageUrl,
+            description: siteDescription,
+            mainEntity: creator,
+          },
+        ],
+      }} />
       <h1 className="sr-only">about me</h1>
       <article>
         <MarkdownContent source={about.body} birthdate={about.birthdate} name={about.name} />

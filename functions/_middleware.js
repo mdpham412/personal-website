@@ -15,6 +15,12 @@ export async function onRequest(context) {
   );
 
   const contentType = headers.get('content-type') || '';
+  // Next.js exports navigation payloads next to the HTML pages.
+  if (response.ok && pathname !== '/robots.txt'
+      && /^\/(?:blog\/)?[a-z0-9-]+\.txt$/i.test(pathname)
+      && contentType.startsWith('text/plain')) {
+    headers.set('X-Robots-Tag', 'noindex');
+  }
   if (!contentType.includes('text/html')) {
     return new Response(response.body, {
       status: response.status,

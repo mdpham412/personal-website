@@ -169,12 +169,12 @@ If you want the full math and code walkthrough, [GM0's mecanum guide](https://gm
 
 Mecanum wheels need to be mounted in an X-pattern (viewed from above) so their rollers cancel out or combine forces cleanly when strafing:
 
-![Mecanum wheel rotation directions for driving, strafing, and turning](/images/ftc/mecanum-wheels.png)
+![Mecanum wheel rotation directions for driving, strafing, and turning](/images/ftc/mecanum-wheels.png "size=963x1006")
 *Source: [goBILDA Product Insights](https://www.gobilda.com/)*
 
 ### Bot-centric vs. field-centric driving
 
 In bot-centric mode, pushing the stick forward drives wherever the front of the robot happens to be pointing. In field-centric mode, forward is always away from the driver regardless of how the robot is rotated:
 
-![Comparison of field-centric, bot-centric, and field-aligned rotational tracking driving modes](/images/ftc/robot-vs-field-centric.png)
+![Comparison of field-centric, bot-centric, and field-aligned rotational tracking driving modes](/images/ftc/robot-vs-field-centric.png "size=479x169")
 *Source: FTC 24751's DECODE engineering portfolio*

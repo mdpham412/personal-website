@@ -35,8 +35,13 @@ export async function generateMetadata({ params }) {
 
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const posts = getPosts();
+  const index = posts.findIndex((entry) => entry.slug === slug);
+  const post = posts[index];
   if (!post) notFound();
+
+  const previous = posts[index + 1];
+  const next = posts[index - 1];
 
   return (
     <div className="category-page">
@@ -61,6 +66,22 @@ export default async function BlogPostPage({ params }) {
       <article>
         <MarkdownContent source={post.body} />
       </article>
+      {(previous || next) && (
+        <nav className="post-navigation" aria-label="Adjacent blog posts">
+          {previous && (
+            <Link href={`/blog/${previous.slug}`} rel="prev">
+              <span>&larr; previous post</span>
+              {previous.title}
+            </Link>
+          )}
+          {next && (
+            <Link href={`/blog/${next.slug}`} rel="next">
+              <span>next post &rarr;</span>
+              {next.title}
+            </Link>
+          )}
+        </nav>
+      )}
     </div>
   );
 }

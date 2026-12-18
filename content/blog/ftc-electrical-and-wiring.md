@@ -38,32 +38,32 @@ Lower AWG means a thicker wire that handles more current safely.
 
 ### Bullet
 
-![3.5mm bullet motor power cable](/images/ftc/connector-bullet.jpg)
+![3.5mm bullet motor power cable](/images/ftc/connector-bullet.jpg "size=800x800")
 
 ### Dupont / Servo
 
-![3-pin Dupont servo extension cable](/images/ftc/connector-dupont.jpg)
+![3-pin Dupont servo extension cable](/images/ftc/connector-dupont.jpg "size=1280x1280")
 
 ### JST VH
 
-![2-pin JST VH motor power connector](/images/ftc/connector-jst-vh.png)
+![2-pin JST VH motor power connector](/images/ftc/connector-jst-vh.png "size=1280x1280")
 
 ### JST PH
 
-![4-pin JST PH sensor connector](/images/ftc/connector-jst-ph.png)
+![4-pin JST PH sensor connector](/images/ftc/connector-jst-ph.png "size=622x622")
 
 ### WAGO 221
 
-![WAGO 221 inline lever connector](/images/ftc/connector-wago.webp)
+![WAGO 221 inline lever connector](/images/ftc/connector-wago.webp "size=900x795")
 
 ### Anderson Powerpole
 
-![Red and black Anderson Powerpole connector housings and contacts](/images/ftc/connector-powerpole.webp)
+![Red and black Anderson Powerpole connector housings and contacts](/images/ftc/connector-powerpole.webp "size=425x425")
 *Connector photos: [goBILDA](https://www.gobilda.com/) (Bullet, Dupont), [REV Robotics](https://docs.revrobotics.com/duo-control) (JST VH, JST PH), [WAGO](https://www.wago.com/) (221), [Anderson Power Products](https://www.andersonpower.com/) (Powerpole).*
 
 ## REV Control Hub pinout
 
-![REV Robotics Control Hub port and pinout diagram](/images/ftc/rev-hub-pinout.png)
+![REV Robotics Control Hub port and pinout diagram](/images/ftc/rev-hub-pinout.png "size=1075x1390")
 *Source: [REV Robotics](https://docs.revrobotics.com/duo-control)*
 
 ## Battery internal resistance (IR) & ESD

@@ -33,7 +33,7 @@ Quick reference for setting up and using [Pedro Pathing](https://pedropathing.co
 
 Pedro Pathing and the stock FTC SDK do not share the same field origin or axes, so convert values whenever you mix them (for example with AprilTag poses).
 
-![Pedro Pathing field coordinate system from (0, 0) to (144, 144) with heading angles](/images/ftc/pedro-coords.png)
+![Pedro Pathing field coordinate system from (0, 0) to (144, 144) with heading angles](/images/ftc/pedro-coords.png "size=1080x1080")
 *Source: [Pedro Pathing Documentation](https://pedropathing.com/docs/pathing)*
 
 ## PoseFactory and poses

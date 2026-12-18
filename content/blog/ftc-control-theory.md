@@ -98,7 +98,7 @@ A **motion profile** moves the controller's target gradually over time while cap
 2. **Cruise**: target velocity stays flat at max speed.
 3. **Deceleration**: target velocity ramps back down to 0 at the target.
 
-![Trapezoidal motion profile showing position and velocity curves over time](/images/ftc/trapezoidal-profile.png)
+![Trapezoidal motion profile showing position and velocity curves over time](/images/ftc/trapezoidal-profile.png "size=432x288")
 *Source: [CTRL ALT FTC](https://www.ctrlaltftc.com/)*
 
 ## Further reading

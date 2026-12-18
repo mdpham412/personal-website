@@ -8,6 +8,8 @@ import Age from './Age';
 import PronounceName from './PronounceName';
 
 const TOKEN_RE = /(\{\{age\}\}|\{\{name\}\})/g;
+// Markdown images may use the optional title for size metadata: "size=800x600".
+const IMAGE_SIZE_RE = /^size=([1-9]\d*)x([1-9]\d*)$/;
 
 function injectTokens(children, { birthdate, name }) {
   if (!birthdate && !name) return children;
@@ -28,6 +30,15 @@ export default function MarkdownContent({ source, birthdate, name, className = '
   if (!source) return null;
 
   const components = {
+    img({ node: _node, title, alt, ...props }) {
+      const size = IMAGE_SIZE_RE.exec(title ?? '');
+      const width = Number(size?.[1]);
+      const height = Number(size?.[2]);
+      if (Number.isSafeInteger(width) && Number.isSafeInteger(height)) {
+        return <img {...props} alt={alt} width={width} height={height} />;
+      }
+      return <img {...props} alt={alt} title={title} />;
+    },
     a({ node: _node, href, children, ...props }) {
       const isExternal = /^https?:\/\//i.test(href || '');
       return (

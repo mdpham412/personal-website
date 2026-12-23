@@ -12,7 +12,7 @@ export default function BlogIndexPage() {
 
   return (
     <div className="category-page">
-      <h1 className="sr-only">blog</h1>
+      <h1 className="page-title sr-only">blog</h1>
       {posts.length === 0 ? (
         <p className="category-lead">no posts yet.</p>
       ) : (

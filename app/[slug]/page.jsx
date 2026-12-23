@@ -24,7 +24,7 @@ export default async function CategoryPage({ params }) {
 
   return (
     <div className="category-page">
-      <h1 className="sr-only">{category.title}</h1>
+      <h1 className="page-title sr-only">{category.title}</h1>
       <article>
         <MarkdownContent source={category.body} />
       </article>

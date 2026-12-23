@@ -21,9 +21,7 @@ function injectTokens(children, { birthdate, name, onlineName }) {
       if (part === '{{name}}' && name) {
         return <PronounceName key={i} name={name} src="/audio/name.mp3" />;
       }
-      if (part === '{{online_name}}' && onlineName) {
-        return <span key={i} className="online-name">{onlineName}</span>;
-      }
+      if (part === '{{online_name}}' && onlineName) return onlineName;
       return part;
     });
   });

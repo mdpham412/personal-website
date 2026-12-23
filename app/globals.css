@@ -265,6 +265,18 @@ a:focus-visible {
   border: 0;
 }
 
+@media (max-width: 600px) {
+  .page-title.sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 1.25rem;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}
+
 .recent-posts {
   margin-top: 2.5rem;
   padding-top: 1.5rem;
@@ -548,12 +560,6 @@ a:focus-visible {
   }
 }
 
-.pronounce-name,
-.online-name {
-  text-decoration: underline dotted var(--muted-color);
-  text-underline-offset: 3px;
-}
-
 .pronounce-name {
   display: inline;
   position: relative;
@@ -562,6 +568,8 @@ a:focus-visible {
   background: none;
   color: inherit;
   font: inherit;
+  text-decoration: underline dotted var(--muted-color);
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 

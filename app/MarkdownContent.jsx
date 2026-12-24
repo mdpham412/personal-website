@@ -6,6 +6,7 @@ import rehypeHighlight from 'rehype-highlight';
 import rehypeKatex from 'rehype-katex';
 import Age from './Age';
 import PronounceName from './PronounceName';
+import rehypeToc from '../lib/toc.mjs';
 
 const TOKEN_RE = /(\{\{age\}\}|\{\{name\}\}|\{\{online_name\}\})/g;
 // Markdown images may use the optional title for size metadata: "size=800x600".
@@ -33,6 +34,7 @@ export default function MarkdownContent({
   name,
   onlineName,
   className = 'markdown',
+  toc = false,
 }) {
   if (!source) return null;
 
@@ -70,7 +72,11 @@ export default function MarkdownContent({
     <div className={className}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[rehypeHighlight, [rehypeKatex, { output: 'mathml' }]]}
+        rehypePlugins={[
+          ...(toc ? [rehypeToc] : []),
+          rehypeHighlight,
+          [rehypeKatex, { output: 'mathml' }],
+        ]}
         components={components}
       >
         {source}

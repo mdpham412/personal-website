@@ -79,9 +79,7 @@ export default function Navbar({ title, categories }) {
               className={active ? 'is-active' : undefined}
               aria-current={active ? 'page' : undefined}
             >
-              <em>
-                <strong>{cat.title}</strong>
-              </em>
+              {cat.title}
             </Link>
           );
         })}
@@ -90,9 +88,7 @@ export default function Navbar({ title, categories }) {
           className={isBlog ? 'is-active' : undefined}
           aria-current={isBlog ? 'page' : undefined}
         >
-          <em>
-            <strong>blog</strong>
-          </em>
+          blog
         </Link>
       </nav>
     </header>

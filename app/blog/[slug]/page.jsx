@@ -64,7 +64,7 @@ export default async function BlogPostPage({ params }) {
         </p>
       </header>
       <article>
-        <MarkdownContent source={post.body} />
+        <MarkdownContent source={post.body} className="markdown post-body" toc />
       </article>
       {(previous || next) && (
         <nav className="post-navigation" aria-label="Adjacent blog posts">

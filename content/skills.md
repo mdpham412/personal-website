@@ -32,4 +32,4 @@ order: 3
 > 1 YoE
 
 - used in the past primarily for robotics competitions and teaching programming to friends.
-- limited experience with modern STL features but open to learning.
+- limited experience with modern Java features but open to learning.

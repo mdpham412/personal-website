@@ -61,7 +61,8 @@ public class BasicOpMode_Linear extends LinearOpMode {
 ### Motors
 
 ```java
-// 1. declare and grab from hardwareMap (DcMotorEx gives velocity + extra methods)
+// 1. declare and grab from hardwareMap (DcMotorEx gives velocity + extra
+// methods)
 private DcMotorEx exampleMotor;
 exampleMotor = hardwareMap.get(DcMotorEx.class, "exampleMotor1");
 
@@ -74,18 +75,27 @@ exampleMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 exampleMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
 // 4. run modes
-exampleMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER); // zero the encoder (usually during init)
-exampleMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);    // manual power (what we use most)
-exampleMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);      // hub-controlled velocity
-exampleMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);        // hub-controlled position
+// zero the encoder (usually during init)
+exampleMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+// manual power (what we use most)
+exampleMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+// hub-controlled velocity
+exampleMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+// hub-controlled position
+exampleMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
 // 5. driving the motor
-exampleMotor.setPower(1.0);                        // ranges from -1 to 1.  used in the RUN_WITHOUT_ENCODER mode
-exampleMotor.setVelocity(100.0, AngleUnit.DEGREES); // used in the RUN_USING_ENCODER mode
-exampleMotor.setTargetPosition(1);                 //  used in the RUN_TO_POSITION mode
+// ranges from -1 to 1. used in the RUN_WITHOUT_ENCODER mode
+exampleMotor.setPower(1.0);
+// used in the RUN_USING_ENCODER mode
+exampleMotor.setVelocity(100.0, AngleUnit.DEGREES);
+// used in the RUN_TO_POSITION mode
+exampleMotor.setTargetPosition(1);
 
 // 6. reading encoders
-// note: these are measured at the bare motor shaft before the gearbox. to get accurate shaft rpm you need to convert it using the correct gearbox ratio
+// note: these are measured at the bare motor shaft before the gearbox. to
+// get accurate shaft rpm you need to convert it using the correct gearbox
+// ratio
 // (for a goBILDA Yellow Jacket, 28 ticks = 1 bare-shaft revolution)
 exampleMotor.getCurrentPosition();
 exampleMotor.getVelocity(AngleUnit.DEGREES);
@@ -98,18 +108,22 @@ private Servo exampleServo = hardwareMap.get(Servo.class, "exampleServo");
 
 exampleServo.setDirection(Servo.Direction.FORWARD);
 
-// optional: widen PWM range (maxes out at 500 to 2500 microseconds, some servos may not reach this range)
+// optional: widen PWM range (maxes out at 500 to 2500 microseconds, some
+// servos may not reach this range)
 exampleServo.setPwmRange(new PwmControl.PwmRange(500, 2500));
 
-exampleServo.setPosition(1.0); // ranges from 0.0 to 1.0, sets the angle of the servo shaft
-exampleServo.getPosition();    // disclaimer: returns the last commanded position, NOT the physical angle
+// ranges from 0.0 to 1.0, sets the angle of the servo shaft
+exampleServo.setPosition(1.0);
+// disclaimer: returns the last commanded position, NOT the physical angle
+exampleServo.getPosition();
 ```
 
 ### Continuous Rotation Servos (CRServo)
 
 ```java
 private CRServo exampleCRServo = hardwareMap.get(CRServo.class, "exampleCRServo");
-exampleCRServo.setPower(1.0); // ranges from -1 to 1, sets the speed of the servo shaft
+// ranges from -1 to 1, sets the speed of the servo shaft
+exampleCRServo.setPower(1.0);
 ```
 
 ### Sensors
@@ -144,12 +158,17 @@ limelight.pipelineSwitch(0);
 // 3. read results
 LLResult result = limelight.getLatestResult();
 if (result != null && result.isValid()) {
-    int currentPipeline = result.getPipelineIndex(); // good for confirming a switch happened
-    List<FiducialResult> fiducials = result.getFiducialResults(); // AprilTags
+    // good for confirming a switch happened
+    int currentPipeline = result.getPipelineIndex();
+    // AprilTags
+    List<FiducialResult> fiducials = result.getFiducialResults();
 
-    double tx = result.getTx(); // horizontal offset (degrees)
-    double ty = result.getTy(); // vertical offset (degrees)
-    double ta = result.getTa(); // target area (%)
+    // horizontal offset (degrees)
+    double tx = result.getTx();
+    // vertical offset (degrees)
+    double ty = result.getTy();
+    // target area (%)
+    double ta = result.getTa();
 
     // MegaTag1 localization
     Pose3D botpose = result.getBotpose();
